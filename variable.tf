@@ -3,35 +3,32 @@ variable "environment" {
   type        = string
 
   validation {
-    condition = contains(
-      ["dev", "uat", "prod"],
-      lower(var.environment)
-    )
-
+    condition     = contains(["dev", "uat", "prod"], lower(var.environment))
     error_message = "Environment must be dev, uat, or prod."
   }
 }
 
 variable "network_interfaces" {
-  description = "Azure Network Interface configuration"
+  description = "Azure Network Interface configurations"
 
   type = map(object({
-
     name                = string
     resource_group_name = string
+    location            = string
+
+    subnet_name          = string
     virtual_network_name = string
-    subnet_name         = string
 
     public_ip_name = optional(string)
 
-    ip_forwarding_enabled            = optional(bool, false)
-    accelerated_networking_enabled   = optional(bool, false)
+    ip_forwarding_enabled          = optional(bool, false)
+    accelerated_networking_enabled = optional(bool, false)
 
     ip_configurations = list(object({
       name                          = string
-      private_ip_address_allocation = optional(string, "Dynamic")
+      private_ip_address_allocation = string
       private_ip_address            = optional(string)
-      primary                       = optional(bool, true)
+      primary                       = optional(bool, false)
     }))
 
     tags = optional(map(string), {})
