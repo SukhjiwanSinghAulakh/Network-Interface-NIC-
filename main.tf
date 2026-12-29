@@ -43,7 +43,7 @@ resource "azurerm_network_interface" "nic" {
   }
 
   lifecycle {
-    prevent_destroy = each.value.prevent_destroy
+   ## prevent_destroy = each.value.prevent_destroy
 
     precondition {
       condition     = length(each.value.ip_configurations) > 0
