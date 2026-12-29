@@ -33,7 +33,12 @@ resource "azurerm_network_interface" "nic" {
     }
   }
 
-  tags = each.value.tags
+  tags = merge(
+    each.value.tags,
+    {
+      Environment = upper(var.environment)
+    }
+  )
 
   timeouts {
     create = each.value.timeouts.create
@@ -43,8 +48,6 @@ resource "azurerm_network_interface" "nic" {
   }
 
   lifecycle {
-   ## prevent_destroy = each.value.prevent_destroy
-
     precondition {
       condition     = length(each.value.ip_configurations) > 0
       error_message = "At least one IP configuration is required."
